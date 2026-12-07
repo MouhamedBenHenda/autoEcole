@@ -1,0 +1,29 @@
+
+{% extends 'base.html.twig' %}
+
+{% block body %}
+    <h1>Connexion</h1>
+
+    {% if error is defined and error %}
+        <p style="color:red">
+            Email ou mot de passe incorrect.
+        </p>
+    {% endif %}
+
+    <form action="{{ path('app_login') }}" method="post">
+
+        <label>Email :</label>
+        <input type="email"
+               name="_username"
+               value="{{ last_username|default('') }}"
+               required>
+
+        <label>Mot de passe :</label>
+        <input type="password"
+               name="_password"
+               required>
+
+        <button type="submit">Se connecter</button>
+
+    </form>
+{% endblock %}

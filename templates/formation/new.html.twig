@@ -1,0 +1,89 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Ajouter une formation{% endblock %}
+
+{% block body %}
+
+\<div class="container mt-5 mb-5">     \<div class="row justify-content-center">         \<div class="col-md-8">
+
+```
+        <div class="card shadow">
+            <div class="card-header bg-success text-white text-center">
+                <h3>Ajouter une formation</h3>
+            </div>
+
+            <div class="card-body">
+
+                <form method="POST" action="{{ path('app_formation_new') }}">
+
+                    <div class="mb-3">
+                        <label class="form-label">Nom de la formation</label>
+                        <input type="text" name="name"
+                               class="form-control"
+                               placeholder="Exemple : Formation permis B"
+                               required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Description</label>
+                        <textarea name="description"
+                                  class="form-control"
+                                  rows="4"
+                                  placeholder="Description de la formation"></textarea>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Type de permis</label>
+                        <select name="permisType" class="form-select" required>
+                            <option value="">-- Choisir le permis --</option>
+                            <option value="A">Permis A</option>
+                            <option value="B">Permis B</option>
+                            <option value="C">Permis C</option>
+                            <option value="D">Permis D</option>
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Prix (DT)</label>
+                        <input type="number"
+                               name="price"
+                               class="form-control"
+                               step="0.01"
+                               min="0"
+                               placeholder="Exemple : 450.00"
+                               required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Durée (heures)</label>
+                        <input type="number"
+                               name="duration"
+                               class="form-control"
+                               min="1"
+                               placeholder="Exemple : 30"
+                               required>
+                    </div>
+
+                    <div class="d-flex justify-content-between">
+                        <a href="{{ path('app_formation') }}"
+                           class="btn btn-secondary">
+                            Retour
+                        </a>
+
+                        <button type="submit" class="btn btn-success">
+                            Ajouter la formation
+                        </button>
+                    </div>
+
+                </form>
+
+            </div>
+        </div>
+
+    </div>
+</div>
+```
+
+\</div>
+
+{% endblock %}

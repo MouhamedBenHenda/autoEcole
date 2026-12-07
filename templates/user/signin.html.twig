@@ -1,0 +1,120 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Connexion - Auto-école{% endblock %}
+
+{% block body %}
+
+<div class="container mt-5 mb-5">
+    <div class="row justify-content-center align-items-center">
+
+        <div class="col-md-5">
+
+            <div class="card shadow-lg border-0 rounded-4">
+
+                <div class="card-header bg-success text-white text-center py-4 rounded-top-4">
+                    <h2 class="mb-1">
+                        <i class="bi bi-person-circle"></i>
+                        Connexion
+                    </h2>
+                    <p class="mb-0">Bienvenue dans votre espace Auto-école</p>
+                </div>
+
+                <div class="card-body p-4">
+
+                    {# Messages Flash #}
+                    {% for message in app.flashes('success') %}
+                        <div class="alert alert-success alert-dismissible fade show">
+                            {{ message }}
+                            <button type="button" class="btn-close"
+                                    data-bs-dismiss="alert"></button>
+                        </div>
+                    {% endfor %}
+
+                    {% for message in app.flashes('error') %}
+                        <div class="alert alert-danger alert-dismissible fade show">
+                            {{ message }}
+                            <button type="button" class="btn-close"
+                                    data-bs-dismiss="alert"></button>
+                        </div>
+                    {% endfor %}
+
+                    {# Erreur authentification #}
+                    {% if error %}
+                        <div class="alert alert-danger">
+                            <i class="bi bi-exclamation-triangle-fill"></i>
+                            Email ou mot de passe incorrect.
+                        </div>
+                    {% endif %}
+
+                    {# Formulaire connexion #}
+                    <form method="post" action="{{ path('app_login') }}">
+
+                        <div class="mb-3">
+                            <label for="username" class="form-label fw-bold">
+                                Adresse email
+                            </label>
+
+                            <input
+                                type="email"
+                                id="username"
+                                name="_username"
+                                class="form-control form-control-lg"
+                                placeholder="exemple@gmail.com"
+                                value="{{ last_username }}"
+                                required
+                                autofocus
+                            >
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="password" class="form-label fw-bold">
+                                Mot de passe
+                            </label>
+
+                            <input
+                                type="password"
+                                id="password"
+                                name="_password"
+                                class="form-control form-control-lg"
+                                placeholder="Votre mot de passe"
+                                required
+                            >
+                        </div>
+
+                        <div class="d-grid mt-4">
+                            <button type="submit"
+                                    class="btn btn-success btn-lg">
+                                <i class="bi bi-box-arrow-in-right"></i>
+                                Se connecter
+                            </button>
+                        </div>
+
+                    </form>
+
+                    <hr class="my-4">
+
+                    <div class="text-center">
+                        <p class="mb-2">Vous n'avez pas encore de compte ?</p>
+
+                        <a href="{{ path('app_signup') }}"
+                           class="btn btn-outline-success">
+                            <i class="bi bi-person-plus"></i>
+                            Créer un compte
+                        </a>
+                    </div>
+
+                </div>
+
+                <div class="card-footer text-center bg-light py-3">
+                    <small class="text-muted">
+                        © {{ "now"|date("Y") }} Auto-école - Tous droits réservés
+                    </small>
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+</div>
+
+{% endblock %}

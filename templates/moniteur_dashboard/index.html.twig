@@ -1,0 +1,100 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Dashboard Moniteur{% endblock %}
+
+{% block body %}
+<div class="container-fluid py-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2 class="fw-bold mb-1">Dashboard Moniteur</h2>
+            <p class="text-muted mb-0">
+                Bienvenue {{ moniteur.prenom|default('') }} {{ moniteur.nom|default('') }}
+            </p>
+        </div>
+
+        <a href="{{ path('app_formation_new') }}" class="btn btn-success">
+            <i class="bi bi-plus-circle me-1"></i>
+            Ajouter une formation
+        </a>
+    </div>
+
+    {# Statistiques #}
+    <div class="row g-4 mb-4">
+        <div class="col-md-4">
+            <div class="card shadow-sm border-0 p-3 h-100">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <p class="text-muted mb-1">Mes formations</p>
+                        <h2 class="fw-bold mb-0">{{ totalFormations }}</h2>
+                    </div>
+                    <i class="bi bi-book fs-1 text-success"></i>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card shadow-sm border-0 p-3 h-100">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <p class="text-muted mb-1">Mes séances</p>
+                        <h2 class="fw-bold mb-0">{{ totalSeances }}</h2>
+                    </div>
+                    <i class="bi bi-calendar-check fs-1 text-primary"></i>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card shadow-sm border-0 p-3 h-100">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <p class="text-muted mb-1">Mes véhicules</p>
+                        <h2 class="fw-bold mb-0">{{ totalVehicules }}</h2>
+                    </div>
+                    <i class="bi bi-car-front fs-1 text-warning"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    {# Mes formations #}
+    <div class="card shadow-sm border-0">
+        <div class="card-header bg-white py-3">
+            <h5 class="fw-bold mb-0">Mes dernières formations</h5>
+        </div>
+
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <thead>
+                        <tr>
+                            <th>Nom</th>
+                            <th>Type de permis</th>
+                            <th>Prix</th>
+                            <th>Durée</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for formation in formations|slice(0, 5) %}
+                            <tr>
+                                <td>{{ formation.name }}</td>
+                                <td>{{ formation.permisType }}</td>
+                                <td>{{ formation.price|number_format(2, ',', ' ') }} DT</td>
+                                <td>{{ formation.duration }} h</td>
+                            </tr>
+                        {% else %}
+                            <tr>
+                                <td colspan="4" class="text-center text-muted py-4">
+                                    Aucune formation disponible.
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+</div>
+{% endblock %}

@@ -1,0 +1,75 @@
+
+{% extends 'base.html.twig' %}
+
+{% block title %}Mes véhicules{% endblock %}
+
+{% block body %}
+
+<div class="container-fluid py-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2 class="fw-bold">Mes véhicules</h2>
+            <p class="text-muted">Gérez vos véhicules d'auto-école.</p>
+        </div>
+
+        <a href="{{ path('app_vehicule_new') }}"
+           class="btn btn-success">
+            <i class="bi bi-plus-circle"></i>
+            Ajouter un véhicule
+        </a>
+    </div>
+
+    <div class="card shadow-sm border-0">
+        <div class="card-body">
+
+            <div class="table-responsive">
+                <table class="table table-hover align-middle">
+
+                    <thead class="table-light">
+                        <tr>
+                            <th>Marque</th>
+                            <th>Modèle</th>
+                            <th>Matricule</th>
+                            <th>Type</th>
+                            <th>Disponibilité</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for vehicule in vehicules %}
+                            <tr>
+                                <td>{{ vehicule.marque }}</td>
+                                <td>{{ vehicule.modele }}</td>
+                                <td>{{ vehicule.matricule }}</td>
+                                <td>{{ vehicule.type }}</td>
+                                <td>
+                                    {% if vehicule.disponible %}
+                                        <span class="badge bg-success">
+                                            Disponible
+                                        </span>
+                                    {% else %}
+                                        <span class="badge bg-danger">
+                                            Non disponible
+                                        </span>
+                                    {% endif %}
+                                </td>
+                            </tr>
+                        {% else %}
+                            <tr>
+                                <td colspan="5" class="text-center text-muted py-4">
+                                    Vous n'avez aucun véhicule pour le moment.
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+
+                </table>
+            </div>
+
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}

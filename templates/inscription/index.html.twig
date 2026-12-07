@@ -1,0 +1,129 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Mes inscriptions{% endblock %}
+
+{% block body %}
+
+\<div class="container mt-5">
+
+<h1 class="mb-4">Espace élève</h1>
+
+{# Messages Flash #}
+{% for message in app.flashes('success') %}
+    <div class="alert alert-success">
+        {{ message }}
+    </div>
+{% endfor %}
+
+{% for message in app.flashes('warning') %}
+    <div class="alert alert-warning">
+        {{ message }}
+    </div>
+{% endfor %}
+
+{# Liste des formations disponibles #}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Formations disponibles</h2>
+</div>
+
+<div class="row">
+    {% for formation in formations %}
+        <div class="col-md-4 mb-4">
+            <div class="card shadow h-100">
+
+                <div class="card-body">
+                    <h5 class="card-title">
+                        {{ formation.name }}
+                    </h5>
+
+                    <p class="card-text">
+                        {{ formation.description ?? 'Aucune description disponible.' }}
+                    </p>
+
+                    <p>
+                        <strong>Type de permis :</strong>
+                        {{ formation.permisType }}
+                    </p>
+
+                    <p>
+                        <strong>Prix :</strong>
+                        {{ formation.price }} DT
+                    </p>
+
+                    <p>
+                        <strong>Durée :</strong>
+                        {{ formation.duration }} heures
+                    </p>
+
+                    <a href="{{ path('app_inscription_new') }}"
+                       class="btn btn-success">
+                        Demander une inscription
+                    </a>
+                </div>
+
+            </div>
+        </div>
+    {% else %}
+        <div class="alert alert-info">
+            Aucune formation disponible actuellement.
+        </div>
+    {% endfor %}
+</div>
+
+<hr class="my-5">
+
+{# Mes inscriptions #}
+<h2 class="mb-3">Mes demandes d'inscription</h2>
+
+<div class="table-responsive">
+    <table class="table table-bordered table-striped">
+        <thead class="table-dark">
+            <tr>
+                <th>Formation</th>
+                <th>Date d'inscription</th>
+                <th>Statut</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for inscription in inscriptions %}
+                <tr>
+                    <td>{{ inscription.formation.name }}</td>
+
+                    <td>
+                        {{ inscription.dateInscription|date('d/m/Y') }}
+                    </td>
+
+                    <td>
+                        {% if inscription.statut == 'EN_ATTENTE' %}
+                            <span class="badge bg-warning text-dark">
+                                En attente
+                            </span>
+                        {% elseif inscription.statut == 'ACCEPTEE' %}
+                            <span class="badge bg-success">
+                                Acceptée
+                            </span>
+                        {% elseif inscription.statut == 'REFUSEE' %}
+                            <span class="badge bg-danger">
+                                Refusée
+                            </span>
+                        {% else %}
+                            <span class="badge bg-secondary">
+                                {{ inscription.statut }}
+                            </span>
+                        {% endif %}
+                    </td>
+                </tr>
+            {% else %}
+                <tr>
+                    <td colspan="3" class="text-center">
+                        Vous n'avez pas encore demandé d'inscription.
+                    </td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+
+\</div> {% endblock %}

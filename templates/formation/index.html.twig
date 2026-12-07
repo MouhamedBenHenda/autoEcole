@@ -1,0 +1,70 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Liste des formations{% endblock %}
+
+{% block body %}
+
+<div class="container mt-5 mb-5">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2>Liste des formations</h2>
+
+        {% if is_granted('ROLE_MONITEUR') %}
+            <a href="{{ path('app_formation_new') }}"
+               class="btn btn-success">
+                + Ajouter une formation
+            </a>
+        {% endif %}
+    </div>
+
+    {% for message in app.flashes('success') %}
+        <div class="alert alert-success">
+            {{ message }}
+        </div>
+    {% endfor %}
+
+    <div class="card shadow">
+        <div class="card-body">
+
+            <table class="table table-bordered table-hover align-middle">
+
+                <thead class="table-success">
+                    <tr>
+                        <th>ID</th>
+                        <th>Nom</th>
+                        <th>Description</th>
+                        <th>Permis</th>
+                        <th>Prix</th>
+                        <th>Durée</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for formation in formations %}
+                        <tr>
+                            <td>{{ formation.id }}</td>
+                            <td>{{ formation.name }}</td>
+                            <td>{{ formation.description }}</td>
+                            <td>{{ formation.permisType }}</td>
+                            <td>{{ formation.price }} DT</td>
+                            <td>{{ formation.duration }} heures</td>
+                        </tr>
+                    {% else %}
+                        <tr>
+                            <td colspan="6" class="text-center">
+                                Aucune formation disponible.
+                            </td>
+                        </tr>
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+    </div>
+
+</div>
+
+{% endblock %} 

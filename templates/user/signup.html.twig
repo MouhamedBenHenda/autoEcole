@@ -1,0 +1,190 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Inscription - Auto-école{% endblock %}
+
+{% block body %}
+
+<div class="container mt-5 mb-5">
+    <div class="row justify-content-center">
+        <div class="col-md-7">
+
+            <div class="card shadow">
+                <div class="card-header bg-success text-white text-center">
+                    <h3 id="formTitle">Créer un compte élève</h3>
+                    <p class="mb-0" id="formSubtitle">Inscrivez-vous à notre auto-école</p>
+                </div>
+
+                <div class="card-body p-4">
+
+                    {# Messages d'erreur #}
+                    {% for message in app.flashes('error') %}
+                        <div class="alert alert-danger">
+                            {{ message }}
+                        </div>
+                    {% endfor %}
+
+                    <form method="POST" action="{{ path('app_signup') }}">
+
+                        {# Choix du rôle #}
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Je suis :</label>
+                            <select name="role" id="roleSelect" class="form-select" required>
+                                <option value="ELEVE" selected>Élève</option>
+                                <option value="MONITEUR">Moniteur</option>
+                            </select>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Prénom</label>
+                                <input type="text"
+                                       name="firstName"
+                                       class="form-control"
+                                       placeholder="Votre prénom"
+                                       required>
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Nom</label>
+                                <input type="text"
+                                       name="lastName"
+                                       class="form-control"
+                                       placeholder="Votre nom"
+                                       required>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Adresse email</label>
+                            <input type="email"
+                                   name="email"
+                                   class="form-control"
+                                   placeholder="exemple@gmail.com"
+                                   required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Téléphone</label>
+                            <input type="tel"
+                                   name="phone"
+                                   class="form-control"
+                                   placeholder="12345678"
+                                   maxlength="8"
+                                   pattern="[0-9]{8}"
+                                   required>
+                        </div>
+
+                        {# Champs spécifiques ÉLÈVE #}
+                        <div id="eleveFields">
+                            <div class="mb-3">
+                                <label class="form-label">Date de naissance</label>
+                                <input type="date"
+                                       name="dateNaissance"
+                                       id="dateNaissanceInput"
+                                       class="form-control"
+                                       required>
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label">Adresse</label>
+                                <input type="text"
+                                       name="adresse"
+                                       id="adresseInput"
+                                       class="form-control"
+                                       placeholder="Votre adresse"
+                                       required>
+                            </div>
+                        </div>
+
+                        {# Champs spécifiques MONITEUR #}
+                        <div id="moniteurFields" class="d-none">
+                            <div class="mb-3">
+                                <label class="form-label">Spécialité</label>
+                                <select name="specialite" id="specialiteInput" class="form-select">
+                                    <option value="" selected disabled>Choisir une spécialité</option>
+                                    <option value="Code">Code</option>
+                                    <option value="Conduite">Conduite</option>
+                                    <option value="Code et Conduite">Code et Conduite</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Mot de passe</label>
+                            <input type="password"
+                                   name="password"
+                                   class="form-control"
+                                   placeholder="Choisissez un mot de passe"
+                                   required>
+                        </div>
+
+                        <div class="d-grid mt-4">
+                            <button type="submit" class="btn btn-success btn-lg">
+                                S'inscrire
+                            </button>
+                        </div>
+
+                    </form>
+
+                    <hr>
+
+                    <div class="text-center">
+                        <p>Vous avez déjà un compte ?</p>
+                        <a href="{{ path('app_login') }}" class="btn btn-outline-primary">
+                            Se connecter
+                        </a>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    const roleSelect = document.getElementById('roleSelect');
+    const eleveFields = document.getElementById('eleveFields');
+    const moniteurFields = document.getElementById('moniteurFields');
+
+    const dateInput = document.getElementById('dateNaissanceInput');
+    const adresseInput = document.getElementById('adresseInput');
+    const specialiteInput = document.getElementById('specialiteInput');
+
+    const formTitle = document.getElementById('formTitle');
+    const formSubtitle = document.getElementById('formSubtitle');
+
+    function updateFormByRole() {
+        const isMoniteur = roleSelect.value === 'MONITEUR';
+
+        if (isMoniteur) {
+            eleveFields.classList.add('d-none');
+            moniteurFields.classList.remove('d-none');
+
+            dateInput.required = false;
+            adresseInput.required = false;
+            specialiteInput.required = true;
+
+            formTitle.textContent = 'Créer un compte moniteur';
+            formSubtitle.textContent = 'Rejoignez notre équipe pédagogique';
+        } else {
+            eleveFields.classList.remove('d-none');
+            moniteurFields.classList.add('d-none');
+
+            dateInput.required = true;
+            adresseInput.required = true;
+            specialiteInput.required = false;
+            specialiteInput.value = '';
+
+            formTitle.textContent = 'Créer un compte élève';
+            formSubtitle.textContent = 'Inscrivez-vous à notre auto-école';
+        }
+    }
+
+    roleSelect.addEventListener('change', updateFormByRole);
+    updateFormByRole();
+});
+</script>
+
+{% endblock %}
